@@ -1,0 +1,2 @@
+# Keep vendored frontend files byte-identical (LF) across platforms so pinned size/SHA-256 checks pass.
+desktop/web/vendor/** text eol=lf
