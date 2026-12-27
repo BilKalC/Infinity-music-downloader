@@ -1,0 +1,11 @@
+# Infinity Music Downloader（无限音乐下载器）MCP 接入：追加到 ~/.dsh/cordis.patch.yml 的 `- insert:` 列表下（保持 4 空格缩进）
+# 键 id / serverName 保持不变；10 个工具含 search_lyric，CLI 含 lyric-search / song-search
+    - id: infinity-music-downloader-mcp
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: infinity-music-downloader
+        transport: stdio
+        command: C:\Users\<你的用户名>\AppData\Local\Programs\Python\Python312\python.exe
+        args:
+          - <仓库路径>\desktop\mcp_server.py
+        toolCallTimeoutMs: 600000

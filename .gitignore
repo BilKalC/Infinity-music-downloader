@@ -1,0 +1,49 @@
+﻿# 逆向原始资料与反编译产物：绝不进入公开仓库
+_private/
+*.apk
+*.ipa
+*.dex
+*.smali
+jadx.zip
+
+# 本机状态与用户数据
+config.json
+logs/
+downloads/
+*.part
+desktop/playlists.json
+desktop/playlists.json.tmp
+desktop/playlists.json.bad-*
+desktop/cover_cache/
+*.miora
+
+# Python / 构建产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+.imd_write_probe
+
+# 编辑器 / agent 本地状态
+.workbuddy/
+.dsh/
+.vscode/
+.idea/
+.box-agent/
+*.lnk
+
+# 签名与密钥
+*.keystore
+*.jks
+*.pem
+secrets/*
+
+# PyInstaller 构建中间产物与本地发布包（不随仓库提交）
+/build/
+/dist/
+/installer/build/
+/installer/dist/
+/installer/payload/
+
+# 设计与任务过程资产（体积大、含中间产物与本机路径，仅保留本机）
+/design/
+/task-progress/

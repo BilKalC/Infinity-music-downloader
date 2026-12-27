@@ -1,0 +1,25 @@
+{
+  "description": "Custom DES (key=ylzsxkwm) cross-platform regression vectors. Kotlin/Android port must reproduce ciphertext_b64 exactly.",
+  "algorithm": "DES-ECB with custom S-box/P-box tables, PKCS#5-like padding via Z3.m; then Base64 -> q= parameter",
+  "key": "ylzsxkwm",
+  "vectors": [
+    {
+      "plaintext": "tid=123456789&platform=kwplayer_5_1_B",
+      "key": "ylzsxkwm",
+      "ciphertext_b64": "7N8RWAWS8AHgQ72aSNEf/CwZ7S14p635TS62UTpFAC/2OaCcxaJgHA==",
+      "sha256": "6604abb117e6fabd2ddbd2ce67a34a2c7461df7a59c1987f51a95895130e9e28"
+    },
+    {
+      "plaintext": "mid=99999999&userid=0",
+      "key": "ylzsxkwm",
+      "ciphertext_b64": "6YCh5NWlQroxG9AjfPcLuZ8MDDznNWOy",
+      "sha256": "2714fe6f1384d8ece06aaffdf566d9ec4c4e3c0d587701e31af97ef7be2a317e"
+    },
+    {
+      "plaintext": "albumid=12345&client=kt",
+      "key": "ylzsxkwm",
+      "ciphertext_b64": "psp0Lkg9WxJ3TyJeGv7qXpNMZEWFsQO0",
+      "sha256": "5d6806c14ba15bc19573252a955738a5c87605263e85184836a20da89c05deed"
+    }
+  ]
+}

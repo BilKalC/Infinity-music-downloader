@@ -1,0 +1,213 @@
+@charset "UTF-8";
+/* 自动生成：design-tokens.json -> tokens.css（由 build_tokens.py）
+   不要手改本文件；改值请改 design-tokens.json 后重跑脚本。
+   Infinity Music Downloader · ⑥ 视觉设计体系 */
+:root {
+  /* 页面底色（近黑墨蓝） */
+  --imd-color-bg-base: #0A1120;
+  /* 面板 / 侧边栏底 */
+  --imd-color-bg-raised: #101A2E;
+  /* 浮层 / 卡片底 */
+  --imd-color-bg-overlay: #16223A;
+  /* 弹窗遮罩 */
+  --imd-color-bg-scrim: rgba(4,8,16,.6);
+  /* 常规描边（冰蓝 #C5D3E6 10%） */
+  --imd-color-border-subtle: rgba(197,211,230,.10);
+  /* 强调描边 / hover */
+  --imd-color-border-strong: rgba(197,211,230,.18);
+  /* 焦点环 */
+  --imd-color-border-focus: rgba(79,132,188,.45);
+  /* 正文（银灰发色压暗一档护眼） */
+  --imd-color-text-primary: #EEF3FA;
+  /* 次要文字 */
+  --imd-color-text-secondary: #9FB0C8;
+  /* 弱化文字 / 占位（实测对 bg.base 5.52 / bg.raised 5.08 / bg.overlay 4.64，均达 AA；原 #6B7C96 在 raised 上只有 4.09） */
+  --imd-color-text-tertiary: #7A8CA8;
+  /* 反白文字（浅底上） */
+  --imd-color-text-inverse: #0A1120;
+  /* 金色底上的文字 */
+  --imd-color-text-on-gold: #1B1304;
+  /* 主色底上的文字 */
+  --imd-color-text-on-primary: #F4F8FD;
+  /* 主色＝蓝钻宝石 #4F84BC */
+  --imd-color-primary-default: #4F84BC;
+  --imd-color-primary-hover: #6B9FD4;
+  --imd-color-primary-active: #3A6AA3;
+  /* 选中态底色 / 图标族选中填充 12–14% */
+  --imd-color-primary-subtle: rgba(79,132,188,.14);
+  /* 金色饰件 #F6CC91；只给下载 / 进度 / 完成 / 当前选中，每屏 ≤3 处 */
+  --imd-color-gold-default: #F6CC91;
+  --imd-color-gold-strong: #E9B36B;
+  --imd-color-gold-subtle: rgba(246,204,145,.14);
+  --imd-color-status-ok: #45D6B0;
+  --imd-color-status-ok-subtle: rgba(69,214,176,.14);
+  --imd-color-status-warn: #FFD166;
+  --imd-color-status-warn-subtle: rgba(255,209,102,.14);
+  --imd-color-status-bad: #FF6B6B;
+  --imd-color-status-bad-subtle: rgba(255,107,107,.14);
+  --imd-color-status-info: #4F84BC;
+  /* 银灰发色 */
+  --imd-color-role-silver: #F2F3F4;
+  /* 冰蓝发尾 */
+  --imd-color-role-ice: #C5D3E6;
+  /* 肤色（仅插画，不进 UI 语义色） */
+  --imd-color-role-skin: #FEECE0;
+  /* 藏蓝长摆 */
+  --imd-color-role-navy: #2C3D6D;
+  /* 金色饰件 */
+  --imd-color-role-gold-src: #F6CC91;
+  /* 白裙 */
+  --imd-color-role-white: #FDFDFD;
+  /* 白袜 / 白靴 */
+  --imd-color-role-boot: #E1E3E4;
+  /* 钴蓝腰带 */
+  --imd-color-role-cobalt: #4578AB;
+  /* 蓝钻宝石 */
+  --imd-color-role-gem: #4F84BC;
+  /* 玻璃底色（不是纯白透明） */
+  --imd-color-glass-bg: rgba(16,26,46,.55);
+  /* 关玻璃后的实底 */
+  --imd-color-glass-bg-solid: rgba(16,26,46,.92);
+  /* 描边渐变起点（顶） */
+  --imd-color-glass-edge-top: rgba(255,255,255,.28);
+  /* 描边渐变终点（底） */
+  --imd-color-glass-edge-bottom: rgba(197,211,230,.06);
+  /* 内高光（上） */
+  --imd-color-glass-highlight: rgba(255,255,255,.18);
+  /* 内高光（下） */
+  --imd-color-glass-highlight-bottom: rgba(10,17,32,.35);
+  /* 不打包字体（离线 + 体积） */
+  --imd-font-family-sans: "Segoe UI Variable Display","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+  --imd-font-family-mono: "Cascadia Mono",Consolas,"Noto Sans Mono",monospace;
+  --imd-font-size-xs: 11px;
+  --imd-font-size-sm: 12px;
+  /* 正文默认 */
+  --imd-font-size-md: 13px;
+  --imd-font-size-lg: 14px;
+  --imd-font-size-xl: 16px;
+  --imd-font-size-2xl: 20px;
+  --imd-font-size-3xl: 28px;
+  --imd-font-lineHeight-tight: 1.4;
+  --imd-font-lineHeight-normal: 1.5;
+  --imd-font-lineHeight-loose: 1.6;
+  --imd-font-weight-regular: 400;
+  --imd-font-weight-semibold: 600;
+  --imd-font-weight-bold: 700;
+  /* 数字统一等宽（进度 / 时长 / 计数） */
+  --imd-font-numeric: tabular-nums;
+  --imd-space-2xs: 4px;
+  --imd-space-xs: 8px;
+  --imd-space-sm: 12px;
+  --imd-space-md: 16px;
+  --imd-space-lg: 24px;
+  --imd-space-xl: 32px;
+  --imd-space-2xl: 48px;
+  --imd-radius-sm: 4px;
+  --imd-radius-md: 8px;
+  --imd-radius-lg: 12px;
+  /* 面板 / 卡片（= 旧 --radius） */
+  --imd-radius-xl: 18px;
+  /* 胶囊（顶栏 / 按钮 / Toast / 徽章） */
+  --imd-radius-full: 999px;
+  /* 描边 */
+  --imd-borderWidth-hairline: 1px;
+  /* 图标族统一线宽（现状 7 种） */
+  --imd-borderWidth-icon: 1.8px;
+  --imd-borderWidth-emphasis: 2px;
+  --imd-shadow-sm: 0 1px 2px 0 rgba(4,8,16,.4);
+  --imd-shadow-md: 0 6px 16px 0 rgba(4,8,16,.45);
+  --imd-shadow-lg: 0 12px 32px 0 rgba(4,8,16,.5);
+  --imd-shadow-focus: 0 0 0 2px rgba(79,132,188,.45);
+  /* 玻璃投影（可再叠一层 0 2px 6px rgba(4,8,16,.35)） */
+  --imd-shadow-glass: 0 12px 32px 0 rgba(4,8,16,.45);
+  /* 微交互 */
+  --imd-duration-fast: 150ms;
+  /* 面板开合 / 页面转场 */
+  --imd-duration-base: 220ms;
+  /* 大面板 / 抽屉 */
+  --imd-duration-slow: 320ms;
+  /* 氛围动效静默时的淡出（不硬停） */
+  --imd-duration-ambient-fade: 600ms;
+  --imd-easing-standard: cubic-bezier(.2,.8,.2,1);
+  /* 轻回弹，仅用于开合 */
+  --imd-easing-spring: cubic-bezier(.34,1.36,.64,1);
+  --imd-easing-linear: linear;
+  --imd-motion-translate-max: 8px;
+  --imd-motion-scale-from: 0.98;
+  /* 星点漂移周期 */
+  --imd-motion-ambient-stars: 24s;
+  /* 封面呼吸周期 */
+  --imd-motion-ambient-cover: 6s;
+  /* 光效周期 */
+  --imd-motion-ambient-glow: 12s;
+  --imd-size-icon-xs: 16px;
+  --imd-size-icon-sm: 20px;
+  /* 图标族网格 */
+  --imd-size-icon-md: 24px;
+  --imd-size-icon-lg: 32px;
+  --imd-size-icon-xl: 48px;
+  /* 品牌位徽章直径（2px 冰蓝描边 + 1px 藏蓝内环） */
+  --imd-size-image-badge: 36px;
+  --imd-size-image-badge-ring: 2px;
+  /* 空态插画（④ 差分图，透明底） */
+  --imd-size-image-empty-state: 240px;
+  --imd-size-image-ambient-opacity-min: 0.12;
+  --imd-size-image-ambient-opacity-max: 0.18;
+  /* 窄窗口：侧边栏折叠为顶栏胶囊 */
+  --imd-breakpoint-narrow-max: 899px;
+  /* 宽窗口：左侧玻璃侧边栏 */
+  --imd-breakpoint-wide-min: 900px;
+  --imd-glass-blur-base: 18px;
+  --imd-glass-blur-minibar: 14px;
+  --imd-glass-blur-toast: 12px;
+  --imd-glass-saturate: 1.4;
+  --imd-glass-brightness: 1.04;
+  /* 折射层叠加的模糊 */
+  --imd-glass-refract-blur: 6px;
+  /* feDisplacementMap scale（18–24） */
+  --imd-glass-refract-scale: 20;
+  --imd-component-button-height-sm: 28px;
+  --imd-component-button-height-md: 34px;
+  --imd-component-button-height-lg: 40px;
+  --imd-component-button-padding-x: 14px;
+  --imd-component-button-gap: 8px;
+  --imd-component-input-height: 36px;
+  --imd-component-input-padding-x: 14px;
+  --imd-component-row-height: 56px;
+  --imd-component-row-padding-x: 16px;
+  --imd-component-row-gap: 12px;
+  --imd-component-row-thumb: 40px;
+  --imd-component-card-padding: 16px;
+  --imd-component-card-gap: 12px;
+  --imd-component-dialog-width: 420px;
+  --imd-component-dialog-padding: 20px;
+  --imd-component-toast-padding-y: 10px;
+  --imd-component-toast-padding-x: 16px;
+  --imd-component-sidebar-width: 232px;
+  --imd-component-sidebar-padding: 12px;
+  --imd-component-sidebar-item-height: 40px;
+  --imd-component-topbar-height: 56px;
+  --imd-component-topbar-capsule-height: 40px;
+  --imd-component-topbar-capsule-padding-x: 8px;
+  --imd-component-minibar-height: 64px;
+  --imd-component-minibar-margin: 12px;
+
+  /* —— 旧变量别名（过渡期兼容，UI 重设计后可整体换名） —— */
+  --bg0: var(--imd-color-bg-base);
+  --bg1: var(--imd-color-bg-raised);
+  --panel: rgba(255,255,255,.045);
+  --panel2: rgba(255,255,255,.075);
+  --line: var(--imd-color-border-subtle);
+  --line2: var(--imd-color-border-strong);
+  --text: var(--imd-color-text-primary);
+  --muted: var(--imd-color-text-secondary);
+  --dim: var(--imd-color-text-tertiary);
+  --accent: var(--imd-color-gold-default);
+  --accent2: var(--imd-color-gold-strong);
+  --ink: var(--imd-color-text-on-gold);
+  --ok: var(--imd-color-status-ok);
+  --bad: var(--imd-color-status-bad);
+  --warn: var(--imd-color-status-warn);
+  --blue: var(--imd-color-primary-default);
+  --radius: var(--imd-radius-xl);
+}

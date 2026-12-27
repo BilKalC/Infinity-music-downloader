@@ -1,0 +1,68 @@
+/* ⑥ v2 · Liquid Glass（完整版）
+   机制来自 vendor/liquid-glass/tokens.css（xenitV1/liquid-glass-skill，MIT）：
+   .glass 基元 + ::before 不均匀边缘光 + ::after 高光 + data-refract 真实轮廓折射。
+   本文件只做三件事：把玻璃变量映射到本项目色板、加 iOS 27 的暗边、加透明度三档。
+   规则：玻璃只在功能层（技能 non-negotiable #1）；内容卡片不玻璃——见 design-outline.md 的取舍说明。 */
+
+:root[data-theme='dark'] {
+  --glass: rgba(16, 26, 46, var(--imd-glass-alpha, .55));
+  --glass-thick: rgba(16, 26, 46, .92);
+  --glass-refract: rgba(16, 26, 46, calc(var(--imd-glass-alpha, .55) * .78));
+  --glass-rim: rgba(197, 211, 230, .42);      /* 冰蓝边缘光；金色不进玻璃 */
+  --glass-rim-2: rgba(197, 211, 230, .10);
+  --glass-edge: rgba(4, 8, 16, .55);
+  --glass-shadow: 0 18px 48px rgba(4, 8, 16, .55), 0 2px 6px rgba(4, 8, 16, .40);
+  --glass-blur: saturate(180%) blur(28px);
+  --glass-sheen: .15;
+  --rim-1: rgba(197, 211, 230, .55);          /* 左上最亮 */
+  --rim-2: rgba(197, 211, 230, .08);          /* 两侧最淡 */
+  --rim-3: rgba(197, 211, 230, .26);          /* 右下回亮 */
+}
+
+/* 透明度三档（iOS 27 滑杆思路）+ 关玻璃 + 轻量版 */
+html { --imd-glass-alpha: .55; }
+html[data-glass='clear'] { --imd-glass-alpha: .32; }
+html[data-glass='standard'] { --imd-glass-alpha: .55; }
+html[data-glass='tinted'] { --imd-glass-alpha: .74; }
+html[data-glass='off'] .glass,
+html[data-glass='off'] .glass-clear {
+  background: var(--glass-thick);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-glass='off'] .glass::after { display: none; }
+
+/* iOS 27 的暗边：玻璃外沿一圈极淡的深色环，把玻璃从亮壁纸上"抬"出来 */
+.glass {
+  box-shadow:
+    inset 0 0.5px 0 var(--glass-rim),
+    inset 0 0 0 0.5px var(--glass-rim-2),
+    0 0 0 1px rgba(4, 8, 16, .35),
+    var(--glass-shadow);
+}
+
+/* 流动模式：fluid.js 给所有 .glass 加 .norefract，用纯模糊盖掉折射脚本的内联滤镜
+   （折射遇到逐帧变化的背景会掉到 18 fps，见定案 §2.10）。必须 !important。 */
+.norefract {
+  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+  backdrop-filter: saturate(180%) blur(28px) !important;
+}
+
+/* Clear glass：浮在照片 / 视频上的控件，媒体要保持显眼时用（技能 materials.md）。
+   主界面的内容板用它 —— 壁纸是记忆点，不能被 28px 模糊糊掉。
+   背后亮时按 Apple 的规定垫 35% 压暗（.glass-dim），保证文字对比度。 */
+.glass-clear {
+  background-color: rgba(16, 26, 46, .18);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  box-shadow:
+    inset 0 0.5px 0 var(--glass-rim),
+    inset 0 0 0 0.5px var(--glass-rim-2),
+    0 0 0 1px rgba(4, 8, 16, .35),
+    var(--glass-shadow);
+}
+.glass-clear.norefract {
+  -webkit-backdrop-filter: saturate(160%) blur(14px) !important;
+  backdrop-filter: saturate(160%) blur(14px) !important;
+}
+.glass-dim { background-image: linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)); }
