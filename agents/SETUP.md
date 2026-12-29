@@ -3,8 +3,8 @@
 **Infinity Music Downloader（无限音乐下载器）** 的所有 Agent 共享同一个本地服务（默认 `127.0.0.1:8765`，被占用自动顺延，自动发现）和同一个任务队列。
 MCP、CLI、HTTP 三种入口等价；**推荐 shell-capable Agent 优先用 CLI（`imd.py`）**，最稳定、不依赖 MCP 热加载。
 
-四类能力在三种入口均可用：音乐搜索与下载（单曲/多选批量）、专辑搜索与下载、按歌词搜歌名、下载管理与配置。
-MCP 共 **10 个工具**：`search_album`、`get_album`、`download_album`、`search_song`、`download_song`、`search_lyric`、`get_job_status`、`cancel_job`、`get_config`、`set_out_dir`。
+全入口能力：音乐搜索与下载（单曲/多选批量）、专辑搜索与下载、按歌词搜歌名、下载管理与配置、播放列表（命名歌单，混合本地与在线曲目，含 `download_playlist`）。
+MCP 共 **18 个工具**：`search_album`、`get_album`、`download_album`、`search_song`、`download_song`、`search_lyric`、`get_job_status`、`cancel_job`、`get_config`、`set_out_dir`，以及 8 个播放列表工具 `list_playlists`、`get_playlist`、`create_playlist`、`add_to_playlist`、`remove_from_playlist`、`rename_playlist`、`delete_playlist`、`download_playlist`（`delete_playlist` 调用前请先向用户确认）。
 
 > 配置键名保持不变：WorkBuddy `kuwo-downloader`；dsh `infinity-music-downloader-mcp`（`serverName: infinity-music-downloader`）。只更新描述与入口说明，不要改名，以免破坏已有注册。
 
@@ -13,7 +13,7 @@ MCP 共 **10 个工具**：`search_album`、`get_album`、`download_album`、`se
 ```bash
 python imd.py ping --json
 ```
-返回 `{"ok": true, "http_base": "http://127.0.0.1:8766"}` 即表示服务可用；若未运行会自动拉起。默认下载目录 `E:\Music\InfinityMusicDownloader`，默认安装目录 `E:\Apps\InfinityMusicDownloader`。
+返回 `{"ok": true, "http_base": "http://127.0.0.1:<实际端口>"}` 即表示服务可用；若未运行会自动拉起。实际端口以 `http_base` 为准；下载目录可通过设置页或 `python imd.py set-dir <绝对路径> --json` 修改。
 
 ## WorkBuddy
 
@@ -64,7 +64,7 @@ Codex 会自动读取仓库根目录 `AGENTS.md` 获取完整操作手册；命�
 
 - 直接读取 `AGENTS.md` + `agents/HTTP_API.md`（完整 HTTP 端点与 `kind` 任务体）
 - 用 `python imd.py <cmd> --json`，或 `curl` 调用 `/api/*`
-- 需要 MCP 时以 stdio 方式启动 `desktop/mcp_server.py`（换行分隔 JSON-RPC 2.0，协议版本 2024-11-05，10 个工具）
+- 需要 MCP 时以 stdio 方式启动 `desktop/mcp_server.py`（换行分隔 JSON-RPC 2.0，协议版本 2024-11-05，18 个工具）
 
 ## 操作示例（跨 Agent 互通验证）
 
